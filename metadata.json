@@ -1,0 +1,6 @@
+{
+  "name": "Swojskie Wędliny u Tomka",
+  "description": "Tradycyjne i naturalne swojskie wędliny z rodzinnej masarni.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1643 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swojskie Wędliny u Tomka - Tradycyjne wyroby</title>
+    <link rel="icon" type="image/jpeg" href="https://i.ibb.co/yFsPVrhW/47576091-277539839776711-5523552749834207232-n.jpg" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap');
+
+      :root {
+        --color-dark-brown: #3b2618;
+        --color-wood: #6b4f36;
+        --color-cream: #f7f2eb;
+        --color-broken-white: #fffdf9;
+        --color-copper: #b9783b;
+        --color-copper-hover: #a2642e;
+        --color-text-dark: #2c1a10;
+        --color-text-muted: #645244;
+        --radius-lg: 24px;
+        --radius-md: 18px;
+        --font-heading: 'Playfair Display', Georgia, serif;
+        --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+        --shadow-sm: 0 4px 12px rgba(59, 38, 24, 0.04);
+        --shadow-md: 0 10px 25px rgba(59, 38, 24, 0.08);
+        --shadow-lg: 0 20px 40px rgba(59, 38, 24, 0.12);
+        --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background-color: var(--color-broken-white);
+        color: var(--color-text-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Base Layout Elements */
+      section {
+        padding: 90px 20px;
+        position: relative;
+      }
+
+      section.light {
+        background-color: var(--color-broken-white);
+      }
+
+      section.cream {
+        background-color: var(--color-cream);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      /* Typography */
+      h1, h2, h3, h4 {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        color: var(--color-dark-brown);
+        line-height: 1.25;
+      }
+
+      .section-header {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 55px auto;
+      }
+
+      .section-title {
+        font-size: clamp(2rem, 4vw, 2.75rem);
+        position: relative;
+        display: inline-block;
+        padding-bottom: 16px;
+      }
+
+      .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 65px;
+        height: 3px;
+        background-color: var(--color-copper);
+        border-radius: 2px;
+      }
+
+      .section-subtitle {
+        font-size: 1.05rem;
+        color: var(--color-text-muted);
+        margin-top: 14px;
+        font-weight: 400;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 28px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        border-radius: 30px;
+        transition: var(--transition);
+        cursor: pointer;
+        border: none;
+      }
+
+      .btn-primary {
+        background-color: var(--color-copper);
+        color: var(--color-broken-white);
+        box-shadow: 0 4px 14px rgba(185, 120, 59, 0.25);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--color-copper-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(185, 120, 59, 0.4);
+      }
+
+      .btn-secondary {
+        background-color: rgba(255, 253, 249, 0.1);
+        color: var(--color-broken-white);
+        border: 2px solid rgba(255, 253, 249, 0.4);
+        backdrop-filter: blur(5px);
+      }
+
+      .btn-secondary:hover {
+        background-color: var(--color-broken-white);
+        color: var(--color-dark-brown);
+        border-color: var(--color-broken-white);
+        transform: translateY(-2px);
+      }
+
+      /* Navbar */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(59, 38, 24, 0.96);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(185, 120, 59, 0.15);
+        z-index: 1000;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);
+        transition: var(--transition);
+      }
+
+      .navbar-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--color-broken-white);
+        font-family: var(--font-heading);
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+
+      .nav-logo img {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 2px solid var(--color-copper);
+        object-fit: cover;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--color-cream);
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+
+      .nav-links a:not(.nav-cta-btn)::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: var(--color-copper);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:not(.nav-cta-btn):hover::after {
+        width: 100%;
+      }
+
+      .nav-links a:hover {
+        color: var(--color-broken-white);
+      }
+
+      .nav-cta-btn {
+        background-color: var(--color-copper);
+        color: var(--color-broken-white) !important;
+        padding: 9px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        box-shadow: 0 4px 10px rgba(185, 120, 59, 0.2);
+      }
+
+      .nav-cta-btn:hover {
+        background-color: var(--color-copper-hover);
+        transform: translateY(-1.5px);
+        box-shadow: 0 6px 15px rgba(185, 120, 59, 0.3);
+      }
+
+      .nav-toggle {
+        display: none;
+      }
+
+      .nav-toggle-label {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 26px;
+        height: 18px;
+        cursor: pointer;
+      }
+
+      .nav-toggle-label span {
+        display: block;
+        height: 2.5px;
+        width: 100%;
+        background-color: var(--color-broken-white);
+        border-radius: 3px;
+        transition: var(--transition);
+      }
+
+      /* Hero Section */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--color-broken-white);
+        padding-top: 100px;
+        background: linear-gradient(rgba(15, 10, 7, 0.72), rgba(15, 10, 7, 0.72)), 
+                    url('https://i.ibb.co/RGQL2Lcf/583322790-1631636464895519-4440819915997982394-n.jpg') center/cover no-repeat;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        padding: 20px;
+        z-index: 2;
+      }
+
+      .hero-title {
+        font-size: clamp(2.5rem, 6.5vw, 4.25rem);
+        color: var(--color-broken-white);
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1.15rem, 3vw, 1.8rem);
+        font-family: var(--font-heading);
+        font-style: italic;
+        color: var(--color-cream);
+        margin-bottom: 40px;
+        animation: fadeInUp 1.2s ease-out;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+        animation: fadeInUp 1.4s ease-out;
+      }
+
+      .scroll-hint {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        color: var(--color-cream);
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.85rem;
+        opacity: 0.8;
+        animation: bounce 2s infinite;
+      }
+
+      .scroll-hint svg {
+        stroke: var(--color-copper);
+      }
+
+      /* About Section */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 55px;
+        align-items: center;
+      }
+
+      .about-text h3 {
+        font-size: 1.8rem;
+        margin-bottom: 18px;
+        color: var(--color-dark-brown);
+      }
+
+      .about-description {
+        font-size: 1.1rem;
+        color: var(--color-text-muted);
+        margin-bottom: 35px;
+        line-height: 1.7;
+      }
+
+      .about-badges {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .about-badge-card {
+        background-color: var(--color-cream);
+        padding: 16px;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid rgba(107, 79, 54, 0.08);
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+      }
+
+      .about-badge-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-md);
+        border-color: rgba(185, 120, 59, 0.2);
+      }
+
+      .about-badge-card svg {
+        color: var(--color-copper);
+        flex-shrink: 0;
+      }
+
+      .about-badge-card span {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--color-dark-brown);
+      }
+
+      .about-image {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        border: 8px solid var(--color-broken-white);
+      }
+
+      .about-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+        max-height: 450px;
+        transition: var(--transition);
+      }
+
+      .about-image:hover img {
+        transform: scale(1.03);
+      }
+
+      /* Locations Section */
+      .location-card {
+        display: grid;
+        grid-template-columns: 1.1fr 1.4fr;
+        background-color: var(--color-broken-white);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid rgba(107, 79, 54, 0.08);
+        margin-bottom: 35px;
+        transition: var(--transition);
+      }
+
+      .location-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lg);
+        border-color: rgba(185, 120, 59, 0.25);
+      }
+
+      .location-img-container {
+        position: relative;
+        overflow: hidden;
+        min-height: 350px;
+        background-color: var(--color-dark-brown);
+      }
+
+      .location-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .location-card:hover .location-img {
+        transform: scale(1.04);
+      }
+
+      .location-info {
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .location-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--color-cream);
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .location-title {
+        font-size: 1.85rem;
+        color: var(--color-dark-brown);
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      .mini-gallery {
+        display: flex;
+        gap: 8px;
+      }
+
+      .mini-gallery-link {
+        display: block;
+        text-decoration: none;
+      }
+
+      .mini-gallery-thumb {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--color-cream);
+        transition: var(--transition);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+      }
+
+      .mini-gallery-thumb:hover {
+        transform: scale(1.15) translateY(-2px);
+        border-color: var(--color-copper);
+        box-shadow: 0 4px 8px rgba(185, 120, 59, 0.25);
+      }
+
+      .location-details-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .location-detail-item {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+
+      .location-detail-item svg {
+        color: var(--color-copper);
+        margin-top: 3px;
+        flex-shrink: 0;
+      }
+
+      .location-detail-content strong {
+        display: block;
+        color: var(--color-dark-brown);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
+
+      .location-detail-content p {
+        color: var(--color-text-muted);
+        font-size: 1rem;
+        white-space: pre-line;
+      }
+
+      /* Values Section */
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+      }
+
+      .value-card {
+        background-color: var(--color-broken-white);
+        border-radius: var(--radius-lg);
+        padding: 35px 30px;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid rgba(107, 79, 54, 0.06);
+        transition: var(--transition);
+      }
+
+      .value-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+        border-color: rgba(185, 120, 59, 0.2);
+        background-color: #ffffff;
+      }
+
+      .value-icon-wrapper {
+        width: 70px;
+        height: 70px;
+        background-color: var(--color-cream);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px auto;
+        color: var(--color-copper);
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+      }
+
+      .value-card:hover .value-icon-wrapper {
+        background-color: var(--color-copper);
+        color: var(--color-broken-white);
+        transform: scale(1.05);
+      }
+
+      .value-title {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+        color: var(--color-dark-brown);
+      }
+
+      .value-description {
+        font-size: 0.95rem;
+        color: var(--color-text-muted);
+        line-height: 1.6;
+      }
+
+      /* Gallery Section */
+      .gallery-masonry {
+        columns: 4 270px;
+        column-gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .gallery-item {
+        break-inside: avoid;
+        margin-bottom: 20px;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+        border: 1px solid rgba(107, 79, 54, 0.05);
+        background-color: var(--color-broken-white);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: var(--transition);
+      }
+
+      .gallery-item:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+        border-color: rgba(185, 120, 59, 0.2);
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.04);
+      }
+
+      /* Testimonials Section */
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 30px;
+      }
+
+      .testimonial-card {
+        background-color: var(--color-cream);
+        border-radius: var(--radius-lg);
+        padding: 35px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid rgba(107, 79, 54, 0.06);
+        transition: var(--transition);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .testimonial-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+        border-color: rgba(185, 120, 59, 0.2);
+      }
+
+      .testimonial-stars {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 18px;
+      }
+
+      .testimonial-quote {
+        font-size: 1.05rem;
+        color: var(--color-text-dark);
+        font-family: var(--font-heading);
+        font-style: italic;
+        margin-bottom: 24px;
+        line-height: 1.6;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .testimonial-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: var(--color-copper);
+        color: var(--color-broken-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.95rem;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .testimonial-author-details strong {
+        display: block;
+        color: var(--color-dark-brown);
+        font-size: 0.95rem;
+      }
+
+      .testimonial-author-details span {
+        color: var(--color-text-muted);
+        font-size: 0.85rem;
+      }
+
+      /* CTA Section */
+      .cta {
+        background: linear-gradient(rgba(59, 38, 24, 0.92), rgba(59, 38, 24, 0.92)), 
+                    url('https://i.ibb.co/RGQL2Lcf/583322790-1631636464895519-4440819915997982394-n.jpg') center/cover no-repeat;
+        color: var(--color-broken-white);
+        text-align: center;
+        padding: 95px 20px;
+        border-top: 1px solid rgba(185, 120, 59, 0.15);
+        border-bottom: 1px solid rgba(185, 120, 59, 0.15);
+      }
+
+      .cta-content {
+        max-width: 750px;
+        margin: 0 auto;
+      }
+
+      .cta-title {
+        color: var(--color-broken-white);
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        margin-bottom: 14px;
+      }
+
+      .cta-text {
+        font-size: 1.15rem;
+        color: var(--color-cream);
+        margin-bottom: 35px;
+      }
+
+      .cta .btn {
+        padding: 16px 36px;
+        font-size: 1.05rem;
+      }
+
+      /* Footer Styles */
+      .footer {
+        background-color: var(--color-dark-brown);
+        color: var(--color-cream);
+        padding: 65px 20px 25px 20px;
+        border-top: 4px solid var(--color-wood);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 50px;
+        margin-bottom: 45px;
+      }
+
+      .footer-brand {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .footer-logo-title {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--color-broken-white);
+        font-family: var(--font-heading);
+        font-size: 1.4rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .footer-logo-title img {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 2px solid var(--color-copper);
+        object-fit: cover;
+      }
+
+      .footer-brand p {
+        color: #d2c5b9;
+        font-size: 0.95rem;
+        max-width: 280px;
+      }
+
+      .footer-heading {
+        color: var(--color-broken-white);
+        font-size: 1.15rem;
+        margin-bottom: 22px;
+        position: relative;
+        padding-bottom: 8px;
+        display: inline-block;
+      }
+
+      .footer-heading::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 35px;
+        height: 2px;
+        background-color: var(--color-copper);
+      }
+
+      .footer-links-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .footer-links-list a {
+        color: #d2c5b9;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: color 0.2s ease;
+      }
+
+      .footer-links-list a:hover {
+        color: var(--color-broken-white);
+      }
+
+      .footer-contact-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .footer-contact-item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        color: #d2c5b9;
+        font-size: 0.95rem;
+      }
+
+      .footer-contact-item svg {
+        color: var(--color-copper);
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .footer-contact-item a {
+        color: #d2c5b9;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .footer-contact-item a:hover {
+        color: var(--color-broken-white);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 253, 249, 0.08);
+        padding-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        font-size: 0.85rem;
+        color: #a8988b;
+      }
+
+      .footer-socials {
+        display: flex;
+        gap: 12px;
+      }
+
+      .social-link {
+        width: 36px;
+        height: 36px;
+        background-color: rgba(255, 253, 249, 0.06);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-cream);
+        text-decoration: none;
+        transition: var(--transition);
+        border: 1px solid rgba(255, 253, 249, 0.1);
+      }
+
+      .social-link:hover {
+        background-color: var(--color-copper);
+        color: var(--color-broken-white);
+        transform: translateY(-2px);
+        border-color: var(--color-copper);
+      }
+
+      /* CSS-Only Lightbox system */
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(15, 10, 7, 0.96);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+        z-index: 9999;
+        backdrop-filter: blur(10px);
+      }
+
+      .lightbox:target {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .lightbox-content {
+        position: relative;
+        max-width: 90%;
+        max-height: 85%;
+        border-radius: var(--radius-md);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        border: 4px solid var(--color-wood);
+        overflow: hidden;
+        background-color: var(--color-dark-brown);
+        animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .lightbox-content img {
+        display: block;
+        max-width: 100%;
+        max-height: 80vh;
+        object-fit: contain;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 44px;
+        height: 44px;
+        background-color: var(--color-copper);
+        color: var(--color-broken-white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: bold;
+        text-decoration: none;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        transition: var(--transition);
+        border: 2px solid var(--color-broken-white);
+        z-index: 10000;
+      }
+
+      .lightbox-close:hover {
+        background-color: var(--color-dark-brown);
+        transform: scale(1.1);
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {
+          transform: translate(-50%, 0);
+        }
+        40% {
+          transform: translate(-50%, -8px);
+        }
+        60% {
+          transform: translate(-50%, -4px);
+        }
+      }
+
+      /* Responsive Rules */
+      @media (max-width: 900px) {
+        section {
+          padding: 60px 15px;
+        }
+
+        .navbar-container {
+          padding: 12px 15px;
+        }
+
+        .nav-toggle-label {
+          display: flex;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background-color: var(--color-dark-brown);
+          flex-direction: column;
+          padding: 30px;
+          gap: 20px;
+          border-bottom: 2px solid var(--color-wood);
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-10px);
+          transition: var(--transition);
+          box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+        }
+
+        .nav-toggle:checked ~ .nav-links {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+        }
+
+        .nav-toggle:checked ~ .nav-toggle-label span:nth-child(1) {
+          transform: translateY(7px) rotate(45deg);
+        }
+
+        .nav-toggle:checked ~ .nav-toggle-label span:nth-child(2) {
+          opacity: 0;
+        }
+
+        .nav-toggle:checked ~ .nav-toggle-label span:nth-child(3) {
+          transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+
+        .about-image {
+          order: -1;
+        }
+
+        .location-card {
+          grid-template-columns: 1fr;
+        }
+
+        .location-img-container {
+          height: 240px;
+          min-height: auto;
+        }
+
+        .location-info {
+          padding: 25px;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+      }
+
+      /* Specific Mobile Requirements (from user prompt) */
+      @media (max-width: 768px) {
+        .hero {
+          height: auto;
+          min-height: 75vh;
+          padding: 120px 15px 70px 15px;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+          align-items: stretch;
+          padding: 0 20px;
+        }
+
+        .about-badges {
+          grid-template-columns: 1fr;
+        }
+
+        /* Swiper-like mobile galleries */
+        .gallery-masonry {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          gap: 15px;
+          padding: 10px 5px 20px 5px;
+          scrollbar-width: thin;
+          scrollbar-color: var(--color-copper) transparent;
+        }
+
+        .gallery-item {
+          flex: 0 0 280px;
+          scroll-snap-align: start;
+          margin-bottom: 0;
+        }
+
+        .gallery-item img {
+          height: 320px;
+          object-fit: cover;
+        }
+
+        .testimonials-grid {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          gap: 15px;
+          padding: 10px 5px 20px 5px;
+          scrollbar-width: none;
+        }
+
+        .testimonial-card {
+          flex: 0 0 290px;
+          scroll-snap-align: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+      <div class="navbar-container">
+        <a href="#" class="nav-logo" id="logo-link">
+          <img src="https://i.ibb.co/yFsPVrhW/47576091-277539839776711-5523552749834207232-n.jpg" alt="Swojskie Wędliny u Tomka Logo" />
+          <span>Swojskie Wędliny</span>
+        </a>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-toggle-label" id="menu-btn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+
+        <nav class="nav-links" id="navigation-menu">
+          <a href="#onas">O nas</a>
+          <a href="#punkty">Punkty sprzedaży</a>
+          <a href="#wartosci">Nasze wartości</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#opinie">Opinie</a>
+          <a href="tel:519840037" class="nav-cta-btn">Zadzwoń</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1 class="hero-title">Swojskie Wędliny u Tomka</h1>
+        <p class="hero-subtitle">Swojskie tradycyjne wędliny.</p>
+        <div class="hero-buttons">
+          <a href="tel:519840037" class="btn btn-primary" id="hero-btn-call">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Zadzwoń
+          </a>
+          <a href="#punkty" class="btn btn-secondary" id="hero-btn-sales">Nasze punkty sprzedaży</a>
+        </div>
+      </div>
+      <a href="#onas" class="scroll-hint" id="hero-scroll-hint">
+        <span>Odkryj nas</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+      </a>
+    </section>
+
+    <!-- O Nas Section -->
+    <section class="light" id="onas">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+              <span style="height: 2px; width: 30px; background-color: var(--color-copper); display: inline-block;"></span>
+              <span style="color: var(--color-copper); font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px;">Nasza historia</span>
+            </div>
+            <h3>Z miłości do tradycyjnego smaku</h3>
+            <p class="about-description">
+              Od lat dostarczamy naszym klientom tradycyjne swojskie wyroby przygotowywane według sprawdzonych receptur. Stawiamy na jakość, świeżość i smak, który przypomina najlepsze domowe wyroby.
+            </p>
+            <div class="about-badges">
+              <div class="about-badge-card" id="badge-tradycja">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Tradycyjne receptury</span>
+              </div>
+              <div class="about-badge-card" id="badge-swiezosc">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Świeże produkty</span>
+              </div>
+              <div class="about-badge-card" id="badge-skladniki">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Sprawdzone składniki</span>
+              </div>
+              <div class="about-badge-card" id="badge-rodzina">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Rodzinna firma</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-image" id="about-main-img-card">
+            <img src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Rodzinny sklep Swojskie Wędliny u Tomka" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nasze Punkty Sprzedaży Section -->
+    <section class="cream" id="punkty">
+      <div class="container">
+        <div class="section-header">
+          <span style="color: var(--color-copper); font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1.5px; display: block; margin-bottom: 10px;">Lokalizacje</span>
+          <h2 class="section-title">Nasze punkty sprzedaży</h2>
+          <p class="section-subtitle">Odwiedź nas osobiście w jednym z naszych pięciu firmowych punktów i spróbuj prawdziwego swojskiego smaku.</p>
+        </div>
+
+        <!-- ŁOMIANKI -->
+        <div class="location-card" id="point-lomianki">
+          <div class="location-img-container">
+            <img class="location-img" src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Punkt Łomianki" />
+          </div>
+          <div class="location-info">
+            <div class="location-header">
+              <h3 class="location-title">ŁOMIANKI</h3>
+              <div class="mini-gallery">
+                <a href="#lomianki-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Łomianki Mini 1" /></a>
+                <a href="#lomianki-2" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/MDP6cTC0/648351693-1725841228808375-5247347350968822896-n.jpg" alt="Łomianki Mini 2" /></a>
+                <a href="#lomianki-3" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/S7MYs1J9/646995761-1725843108808187-8520202845170304030-n.jpg" alt="Łomianki Mini 3" /></a>
+                <a href="#lomianki-4" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/4RFkGm4j/647112475-1725841192141712-2111868449099021802-n.jpg" alt="Łomianki Mini 4" /></a>
+                <a href="#lomianki-5" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/yFsPVrhW/47576091-277539839776711-5523552749834207232-n.jpg" alt="Łomianki Mini 5" /></a>
+              </div>
+            </div>
+            <div class="location-details-list">
+              <div class="location-detail-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div class="location-detail-content">
+                  <strong>Adres</strong>
+                  <p>ul. Trenów 51, Łomianki</p>
+                </div>
+              </div>
+              <div class="location-detail-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div class="location-detail-content">
+                  <strong>Godziny otwarcia</strong>
+                  <p>Poniedziałek - Piątek: 8:00 - 19:00&#10;Sobota: 8:00 - 16:00</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SOCHOCIN -->
+        <div class="location-card" id="point-sochocin">
+          <div class="location-img-container">
+            <img class="location-img" src="https://i.ibb.co/fGQtqFJc/482028969-1407109197348248-6652598120972706158-n.jpg" alt="Punkt Sochocin" />
+          </div>
+          <div class="location-info">
+            <div class="location-header">
+              <h3 class="location-title">SOCHOCIN</h3>
+              <div class="mini-gallery">
+                <a href="#sochocin-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/fGQtqFJc/482028969-1407109197348248-6652598120972706158-n.jpg" alt="Sochocin Mini 1" /></a>
+                <a href="#sochocin-2" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/fGZHj5jh/481996921-1407109167348251-5538080994536390026-n.jpg" alt="Sochocin Mini 2" /></a>
+              </div>
+            </div>
+            <div class="location-details-list">
+              <div class="location-detail-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div class="location-detail-content">
+                  <strong>Adres</strong>
+                  <p>ul. Płońska 10, Sochocin</p>
+                </div>
+              </div>
+              <div class="location-detail-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div class="location-detail-content">
+                  <strong>Godziny otwarcia</strong>
+                  <p>Poniedziałek - Piątek: 6:00 - 16:00&#10;Sobota: 6:00 - 12:00</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PŁOŃSK -->
+        <div class="location-card" id="point-plonsk">
+          <div class="location-img-container">
+            <img class="location-img" src="https://i.ibb.co/yFrJBvdv/489911284-1439585360767298-4219262056467316242-n.jpg" alt="Punkt Płońsk" />
+          </div>
+          <div class="location-info">
+            <div class="location-header">
+              <h3 class="location-title">PŁOŃSK</h3>
+              <div class="mini-gallery">
+                <a href="#plonsk-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/yFrJBvdv/489911284-1439585360767298-4219262056467316242-n.jpg" alt="Płońsk Mini 1" /></a>
+              </div>
+            </div>
+            <div class="location-details-list">
+              <div class="location-detail-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div class="location-detail-content">
+                  <strong>Adres</strong>
+                  <p>ul. Grunwaldzka 53, Płońsk</p>
+                </div>
+              </div>
+              <div class="location-detail-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div class="location-detail-content">
+                  <strong>Godziny otwarcia</strong>
+                  <p>Poniedziałek - Piątek: 8:00 - 17:00&#10;Sobota: 8:00 - 13:00</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOWY DWÓR MAZOWIECKI -->
+        <div class="location-card" id="point-ndm">
+          <div class="location-img-container">
+            <img class="location-img" src="https://i.ibb.co/6cXRrJ7z/586408319-1633206684738497-1802228045217957260-n.jpg" alt="Punkt Nowy Dwór Mazowiecki" />
+          </div>
+          <div class="location-info">
+            <div class="location-header">
+              <h3 class="location-title" style="font-size: clamp(1.4rem, 2.5vw, 1.85rem);">NOWY DWÓR MAZ.</h3>
+              <div class="mini-gallery">
+                <a href="#ndm-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/6cXRrJ7z/586408319-1633206684738497-1802228045217957260-n.jpg" alt="NDM Mini 1" /></a>
+                <a href="#ndm-2" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/CpN1fkBr/585493194-1633206538071845-2087154479555772203-n.jpg" alt="NDM Mini 2" /></a>
+                <a href="#ndm-3" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/RGQL2Lcf/583322790-1631636464895519-4440819915997982394-n.jpg" alt="NDM Mini 3" /></a>
+                <a href="#ndm-4" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/7x60HZpc/577044707-1622983742427458-6117295297885420138-n.jpg" alt="NDM Mini 4" /></a>
+              </div>
+            </div>
+            <div class="location-details-list">
+              <div class="location-detail-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div class="location-detail-content">
+                  <strong>Adres</strong>
+                  <p>ul. Modlińska 1A, Nowy Dwór Mazowiecki</p>
+                </div>
+              </div>
+              <div class="location-detail-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div class="location-detail-content">
+                  <strong>Godziny otwarcia</strong>
+                  <p>Poniedziałek - Piątek: 8:00 - 17:00&#10;Sobota: 8:00 - 13:00</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ZAKROCZYM -->
+        <div class="location-card" id="point-zakroczym">
+          <div class="location-img-container">
+            <img class="location-img" src="https://i.ibb.co/4RpTXhZv/122972115-730795374451153-7293454481164647721-n.jpg" alt="Punkt Zakroczym" />
+          </div>
+          <div class="location-info">
+            <div class="location-header">
+              <h3 class="location-title">ZAKROCZYM</h3>
+              <div class="mini-gallery">
+                <a href="#zakroczym-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/4RpTXhZv/122972115-730795374451153-7293454481164647721-n.jpg" alt="Zakroczym Mini 1" /></a>
+                <a href="#zakroczym-2" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/VZPJ9Kq/48164571-281249232739105-3251998667862704128-n.jpg" alt="Zakroczym Mini 2" /></a>
+              </div>
+            </div>
+            <div class="location-details-list">
+              <div class="location-detail-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div class="location-detail-content">
+                  <strong>Adres</strong>
+                  <p>ul. Klasztorna 20, Zakroczym</p>
+                </div>
+              </div>
+              <div class="location-detail-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div class="location-detail-content">
+                  <strong>Godziny otwarcia</strong>
+                  <p>Środa, Piątek: 09:00 – 18:00&#10;Sobota: 09:00 – 13:00&#10;Pon, Wt, Czw, Nd: Zamknięte</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Nasze Wartości Section -->
+    <section class="light" id="wartosci">
+      <div class="container">
+        <div class="section-header">
+          <span style="color: var(--color-copper); font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1.5px; display: block; margin-bottom: 10px;">To, co najważniejsze</span>
+          <h2 class="section-title">Nasze Wartości</h2>
+          <p class="section-subtitle">Każdego dnia dbamy o to, aby na Wasze stoły trafiało tylko to, co najlepsze. Oto cztery filary naszej pracy.</p>
+        </div>
+        <div class="values-grid">
+          <div class="value-card" id="value-smak">
+            <div class="value-icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3 class="value-title">Tradycyjny smak</h3>
+            <p class="value-description">Wędzimy tradycyjnym dymem z najwyższej jakości drewna olchowego i bukowego. Nasze receptury przekazujemy z pokolenia na pokolenie.</p>
+          </div>
+          <div class="value-card" id="value-skladniki">
+            <div class="value-icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3 class="value-title">Naturalne składniki</h3>
+            <p class="value-description">Zero sztucznych ulepszaczy i konserwantów. Wykorzystujemy tylko świeże, wyselekcjonowane mięso oraz naturalne zioła i przyprawy.</p>
+          </div>
+          <div class="value-card" id="value-swiezosc">
+            <div class="value-icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2.5 3.19-2.5 5.5h20c0-2.31-1-4.24-2.5-5.5M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+            </div>
+            <h3 class="value-title">Świeżość każdego dnia</h3>
+            <p class="value-description">Dzięki lokalnej produkcji gwarantujemy codzienne dostawy świeżego asortymentu bezpośrednio do wszystkich sklepów firmowych.</p>
+          </div>
+          <div class="value-card" id="value-jakosc">
+            <div class="value-icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 class="value-title">Lokalna jakość</h3>
+            <p class="value-description">Współpracujemy wyłącznie z zaufanymi hodowcami z naszego regionu, wspierając lokalne rolnictwo i dbając o najwyższy standard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria Section -->
+    <section class="cream" id="galeria">
+      <div class="container">
+        <div class="section-header">
+          <span style="color: var(--color-copper); font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1.5px; display: block; margin-bottom: 10px;">Nasze wyroby i sklepy</span>
+          <h2 class="section-title">Galeria zdjęć</h2>
+          <p class="section-subtitle">Zobacz naszą tradycyjną wędzarnię, lady pełne świeżych wędlin oraz uśmiechniętą załogę naszych sklepów.</p>
+        </div>
+
+        <div class="gallery-masonry">
+          <div class="gallery-item">
+            <a href="#gal-1"><img src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Galeria Zdjęcie 1" /></a>
+          </div>
+          <div class="gallery-item">
+            <a href="#gal-2"><img src="https://i.ibb.co/MDP6cTC0/648351693-1725841228808375-5247347350968822896-n.jpg" alt="Galeria Zdjęcie 2" /></a>
+          </div>
+          <div class="gallery-item">
+            <a href="#gal-3"><img src="https://i.ibb.co/S7MYs1J9/646995761-1725843108808187-8520202845170304030-n.jpg" alt="Galeria Zdjęcie 3" /></a>
+          </div>
+          <div class="gallery-item">
+            <a href="#gal-4"><img src="https://i.ibb.co/4RFkGm4j/647112475-1725841192141712-2111868449099021802-n.jpg" alt="Galeria Zdjęcie 4" /></a>
+          </div>
+          <div class="gallery-item">
+            <a href="#gal-6"><img src="https://i.ibb.co/fGQtqFJc/482028969-1407109197348248-6652598120972706158-n.jpg" alt="Galeria Zdjęcie 6" /></a>
+          </div>
+          <div class="gallery-item">
+            <a href="#gal-7"><img src="https://i.ibb.co/fGZHj5jh/481996921-1407109167348251-5538080994536390026-n.jpg" alt="Galeria Zdjęcie 7" /></a>
+          </div>
+          <div class="gallery-item">
+            <a href="#gal-8"><img src="https://i.ibb.co/yFrJBvdv/489911284-1439585360767298-4219262056467316242-n.jpg" alt="Galeria Zdjęcie 8" /></a>
+          </div>
+          <div class="gallery-item">
+            <a href="#gal-9"><img src="https://i.ibb.co/6cXRrJ7z/586408319-1633206684738497-1802228045217957260-n.jpg" alt="Galeria Zdjęcie 9" /></a>
+          </div>
+          <div class="gallery-item">
+            <a href="#gal-10"><img src="https://i.ibb.co/CpN1fkBr/585493194-1633206538071845-2087154479555772203-n.jpg" alt="Galeria Zdjęcie 10" /></a>
+          </div>
+          <div class="gallery-item">
+            <a href="#gal-11"><img src="https://i.ibb.co/RGQL2Lcf/583322790-1631636464895519-4440819915997982394-n.jpg" alt="Galeria Zdjęcie 11" /></a>
+          </div>
+          <div class="gallery-item">
+            <a href="#gal-12"><img src="https://i.ibb.co/7x60HZpc/577044707-1622983742427458-6117295297885420138-n.jpg" alt="Galeria Zdjęcie 12" /></a>
+          </div>
+          <div class="gallery-item">
+            <a href="#gal-13"><img src="https://i.ibb.co/4RpTXhZv/122972115-730795374451153-7293454481164647721-n.jpg" alt="Galeria Zdjęcie 13" /></a>
+          </div>
+          <div class="gallery-item">
+            <a href="#gal-14"><img src="https://i.ibb.co/VZPJ9Kq/48164571-281249232739105-3251998667862704128-n.jpg" alt="Galeria Zdjęcie 14" /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opinie Klientów Section -->
+    <section class="light" id="opinie">
+      <div class="container">
+        <div class="section-header">
+          <span style="color: var(--color-copper); font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1.5px; display: block; margin-bottom: 10px;">Opinie</span>
+          <h2 class="section-title">Co mówią nasi klienci</h2>
+          <p class="section-subtitle">Zaufanie i uśmiech naszych klientów to dla nas największa nagroda. Przeczytaj opinie osób, które regularnie u nas kupują.</p>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card" id="review-1">
+            <div>
+              <div class="testimonial-stars">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="testimonial-quote">"Uwielbiam, bardzo smaczne wędlinki a pasztecik pierwsza klasa. Polecam palce lizać 😁…"</p>
+            </div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div class="testimonial-author-details">
+                <strong>Zadowolony klient</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card" id="review-2">
+            <div>
+              <div class="testimonial-stars">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="testimonial-quote">"Ale smak!!! Smakuje tak jak mój  dziadek wędził !  Obsługa super ! I można dostać ciepłe pachnące wędzonki. Polecam to miejsce :)"</p>
+            </div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div class="testimonial-author-details">
+                <strong>Zadowolony klient</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card" id="review-3">
+            <div>
+              <div class="testimonial-stars">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#b9783b" stroke="#b9783b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="testimonial-quote">"Smaczne, naturalne i zawsze świeże wyroby."</p>
+            </div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div class="testimonial-author-details">
+                <strong>Zadowolony klient</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="kontakt">
+      <div class="cta-content">
+        <h2 class="cta-title">Zapraszamy do naszych punktów sprzedaży</h2>
+        <p class="cta-text">Tradycyjny smak, najwyższa jakość i świeżość każdego dnia.</p>
+        <a href="tel:519840037" class="btn btn-primary" id="cta-btn-phone">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Zadzwoń: 519 840 037
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="footer-logo-title" id="footer-brand-logo">
+              <img src="https://i.ibb.co/yFsPVrhW/47576091-277539839776711-5523552749834207232-n.jpg" alt="Logo" />
+              <span>Swojskie Wędliny u Tomka</span>
+            </a>
+            <p>Najwyższej jakości tradycyjne wyroby masarskie przygotowywane z pasją według rodzinnych receptur.</p>
+          </div>
+          <div>
+            <h4 class="footer-heading">Szybkie linki</h4>
+            <ul class="footer-links-list">
+              <li><a href="#onas">O nas</a></li>
+              <li><a href="#punkty">Punkty sprzedaży</a></li>
+              <li><a href="#wartosci">Nasze wartości</a></li>
+              <li><a href="#galeria">Galeria</a></li>
+              <li><a href="#opinie">Opinie klientów</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Kontakt</h4>
+            <ul class="footer-contact-list">
+              <li class="footer-contact-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <a href="tel:519840037">519 840 037</a>
+              </li>
+              <li class="footer-contact-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <a href="mailto:stokrotka1000@onet.eu">stokrotka1000@onet.eu</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Swojskie Wędliny u Tomka. Wszelkie prawa zastrzeżone.</p>
+          <div class="footer-socials">
+            <a href="https://www.facebook.com/swojskiewedlinyutomka/" class="social-link" target="_blank" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- CSS-Only Lightboxes for Location & Gallery Images -->
+    <!-- Łomianki Gallery -->
+    <div id="lomianki-1" class="lightbox"><div class="lightbox-content"><a href="#point-lomianki" class="lightbox-close">&times;</a><img src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Łomianki 1" /></div></div>
+    <div id="lomianki-2" class="lightbox"><div class="lightbox-content"><a href="#point-lomianki" class="lightbox-close">&times;</a><img src="https://i.ibb.co/MDP6cTC0/648351693-1725841228808375-5247347350968822896-n.jpg" alt="Łomianki 2" /></div></div>
+    <div id="lomianki-3" class="lightbox"><div class="lightbox-content"><a href="#point-lomianki" class="lightbox-close">&times;</a><img src="https://i.ibb.co/S7MYs1J9/646995761-1725843108808187-8520202845170304030-n.jpg" alt="Łomianki 3" /></div></div>
+    <div id="lomianki-4" class="lightbox"><div class="lightbox-content"><a href="#point-lomianki" class="lightbox-close">&times;</a><img src="https://i.ibb.co/4RFkGm4j/647112475-1725841192141712-2111868449099021802-n.jpg" alt="Łomianki 4" /></div></div>
+    <div id="lomianki-5" class="lightbox"><div class="lightbox-content"><a href="#point-lomianki" class="lightbox-close">&times;</a><img src="https://i.ibb.co/yFsPVrhW/47576091-277539839776711-5523552749834207232-n.jpg" alt="Łomianki 5" /></div></div>
+
+    <!-- Sochocin Gallery -->
+    <div id="sochocin-1" class="lightbox"><div class="lightbox-content"><a href="#point-sochocin" class="lightbox-close">&times;</a><img src="https://i.ibb.co/fGQtqFJc/482028969-1407109197348248-6652598120972706158-n.jpg" alt="Sochocin 1" /></div></div>
+    <div id="sochocin-2" class="lightbox"><div class="lightbox-content"><a href="#point-sochocin" class="lightbox-close">&times;</a><img src="https://i.ibb.co/fGZHj5jh/481996921-1407109167348251-5538080994536390026-n.jpg" alt="Sochocin 2" /></div></div>
+
+    <!-- Płońsk Gallery -->
+    <div id="plonsk-1" class="lightbox"><div class="lightbox-content"><a href="#point-plonsk" class="lightbox-close">&times;</a><img src="https://i.ibb.co/yFrJBvdv/489911284-1439585360767298-4219262056467316242-n.jpg" alt="Płońsk 1" /></div></div>
+
+    <!-- Nowy Dwór Mazowiecki Gallery -->
+    <div id="ndm-1" class="lightbox"><div class="lightbox-content"><a href="#point-ndm" class="lightbox-close">&times;</a><img src="https://i.ibb.co/6cXRrJ7z/586408319-1633206684738497-1802228045217957260-n.jpg" alt="NDM 1" /></div></div>
+    <div id="ndm-2" class="lightbox"><div class="lightbox-content"><a href="#point-ndm" class="lightbox-close">&times;</a><img src="https://i.ibb.co/CpN1fkBr/585493194-1633206538071845-2087154479555772203-n.jpg" alt="NDM 2" /></div></div>
+    <div id="ndm-3" class="lightbox"><div class="lightbox-content"><a href="#point-ndm" class="lightbox-close">&times;</a><img src="https://i.ibb.co/RGQL2Lcf/583322790-1631636464895519-4440819915997982394-n.jpg" alt="NDM 3" /></div></div>
+    <div id="ndm-4" class="lightbox"><div class="lightbox-content"><a href="#point-ndm" class="lightbox-close">&times;</a><img src="https://i.ibb.co/7x60HZpc/577044707-1622983742427458-6117295297885420138-n.jpg" alt="NDM 4" /></div></div>
+
+    <!-- Zakroczym Gallery -->
+    <div id="zakroczym-1" class="lightbox"><div class="lightbox-content"><a href="#point-zakroczym" class="lightbox-close">&times;</a><img src="https://i.ibb.co/4RpTXhZv/122972115-730795374451153-7293454481164647721-n.jpg" alt="Zakroczym 1" /></div></div>
+    <div id="zakroczym-2" class="lightbox"><div class="lightbox-content"><a href="#point-zakroczym" class="lightbox-close">&times;</a><img src="https://i.ibb.co/VZPJ9Kq/48164571-281249232739105-3251998667862704128-n.jpg" alt="Zakroczym 2" /></div></div>
+
+    <!-- Main Masonry Gallery Lightboxes -->
+    <div id="gal-1" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Galeria 1" /></div></div>
+    <div id="gal-2" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/MDP6cTC0/648351693-1725841228808375-5247347350968822896-n.jpg" alt="Galeria 2" /></div></div>
+    <div id="gal-3" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/S7MYs1J9/646995761-1725843108808187-8520202845170304030-n.jpg" alt="Galeria 3" /></div></div>
+    <div id="gal-4" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/4RFkGm4j/647112475-1725841192141712-2111868449099021802-n.jpg" alt="Galeria 4" /></div></div>
+    <div id="gal-6" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/fGQtqFJc/482028969-1407109197348248-6652598120972706158-n.jpg" alt="Galeria 6" /></div></div>
+    <div id="gal-7" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/fGZHj5jh/481996921-1407109167348251-5538080994536390026-n.jpg" alt="Galeria 7" /></div></div>
+    <div id="gal-8" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/yFrJBvdv/489911284-1439585360767298-4219262056467316242-n.jpg" alt="Galeria 8" /></div></div>
+    <div id="gal-9" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/6cXRrJ7z/586408319-1633206684738497-1802228045217957260-n.jpg" alt="Galeria 9" /></div></div>
+    <div id="gal-10" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/CpN1fkBr/585493194-1633206538071845-2087154479555772203-n.jpg" alt="Galeria 10" /></div></div>
+    <div id="gal-11" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/RGQL2Lcf/583322790-1631636464895519-4440819915997982394-n.jpg" alt="Galeria 11" /></div></div>
+    <div id="gal-12" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/7x60HZpc/577044707-1622983742427458-6117295297885420138-n.jpg" alt="Galeria 12" /></div></div>
+    <div id="gal-13" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/4RpTXhZv/122972115-730795374451153-7293454481164647721-n.jpg" alt="Galeria 13" /></div></div>
+    <div id="gal-14" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/VZPJ9Kq/48164571-281249232739105-3251998667862704128-n.jpg" alt="Galeria 14" /></div></div>
+
+  </body>
+</html>
