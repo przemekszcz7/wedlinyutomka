@@ -127,24 +127,24 @@
         box-shadow: 0 4px 14px rgba(185, 120, 59, 0.25);
       }
 
-      .btn-primary:hover {
-        background-color: var(--color-copper-hover);
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(185, 120, 59, 0.4);
-      }
-
       .btn-secondary {
-        background-color: rgba(255, 253, 249, 0.1);
+        background-color: rgba(255, 253, 249, 0.08);
         color: var(--color-broken-white);
         border: 2px solid rgba(255, 253, 249, 0.4);
-        backdrop-filter: blur(5px);
       }
 
-      .btn-secondary:hover {
-        background-color: var(--color-broken-white);
-        color: var(--color-dark-brown);
-        border-color: var(--color-broken-white);
-        transform: translateY(-2px);
+      @media (hover: hover) {
+        .btn-primary:hover {
+          background-color: var(--color-copper-hover);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(185, 120, 59, 0.4);
+        }
+        .btn-secondary:hover {
+          background-color: var(--color-broken-white);
+          color: var(--color-dark-brown);
+          border-color: var(--color-broken-white);
+          transform: translateY(-2px);
+        }
       }
 
       /* Navbar */
@@ -215,14 +215,6 @@
         transition: width 0.3s ease;
       }
 
-      .nav-links a:not(.nav-cta-btn):hover::after {
-        width: 100%;
-      }
-
-      .nav-links a:hover {
-        color: var(--color-broken-white);
-      }
-
       .nav-cta-btn {
         background-color: var(--color-copper);
         color: var(--color-broken-white) !important;
@@ -233,10 +225,18 @@
         box-shadow: 0 4px 10px rgba(185, 120, 59, 0.2);
       }
 
-      .nav-cta-btn:hover {
-        background-color: var(--color-copper-hover);
-        transform: translateY(-1.5px);
-        box-shadow: 0 6px 15px rgba(185, 120, 59, 0.3);
+      @media (hover: hover) {
+        .nav-links a:not(.nav-cta-btn):hover::after {
+          width: 100%;
+        }
+        .nav-links a:hover {
+          color: var(--color-broken-white);
+        }
+        .nav-cta-btn:hover {
+          background-color: var(--color-copper-hover);
+          transform: translateY(-1.5px);
+          box-shadow: 0 6px 15px rgba(185, 120, 59, 0.3);
+        }
       }
 
       .nav-toggle {
@@ -366,10 +366,12 @@
         transition: var(--transition);
       }
 
-      .about-badge-card:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--shadow-md);
-        border-color: rgba(185, 120, 59, 0.2);
+      @media (hover: hover) {
+        .about-badge-card:hover {
+          transform: translateY(-3px);
+          box-shadow: var(--shadow-md);
+          border-color: rgba(185, 120, 59, 0.2);
+        }
       }
 
       .about-badge-card svg {
@@ -400,8 +402,10 @@
         transition: var(--transition);
       }
 
-      .about-image:hover img {
-        transform: scale(1.03);
+      @media (hover: hover) {
+        .about-image:hover img {
+          transform: scale(1.03);
+        }
       }
 
       /* Locations Section */
@@ -417,10 +421,12 @@
         transition: var(--transition);
       }
 
-      .location-card:hover {
-        transform: translateY(-6px);
-        box-shadow: var(--shadow-lg);
-        border-color: rgba(185, 120, 59, 0.25);
+      @media (hover: hover) {
+        .location-card:hover {
+          transform: translateY(-6px);
+          box-shadow: var(--shadow-lg);
+          border-color: rgba(185, 120, 59, 0.25);
+        }
       }
 
       .location-img-container {
@@ -437,8 +443,10 @@
         transition: var(--transition);
       }
 
-      .location-card:hover .location-img {
-        transform: scale(1.04);
+      @media (hover: hover) {
+        .location-card:hover .location-img {
+          transform: scale(1.04);
+        }
       }
 
       .location-info {
@@ -486,10 +494,12 @@
         box-shadow: 0 2px 5px rgba(0,0,0,0.08);
       }
 
-      .mini-gallery-thumb:hover {
-        transform: scale(1.15) translateY(-2px);
-        border-color: var(--color-copper);
-        box-shadow: 0 4px 8px rgba(185, 120, 59, 0.25);
+      @media (hover: hover) {
+        .mini-gallery-thumb:hover {
+          transform: scale(1.15) translateY(-2px);
+          border-color: var(--color-copper);
+          box-shadow: 0 4px 8px rgba(185, 120, 59, 0.25);
+        }
       }
 
       .location-details-list {
@@ -542,11 +552,13 @@
         transition: var(--transition);
       }
 
-      .value-card:hover {
-        transform: translateY(-8px);
-        box-shadow: var(--shadow-lg);
-        border-color: rgba(185, 120, 59, 0.2);
-        background-color: #ffffff;
+      @media (hover: hover) {
+        .value-card:hover {
+          transform: translateY(-8px);
+          box-shadow: var(--shadow-lg);
+          border-color: rgba(185, 120, 59, 0.2);
+          background-color: #ffffff;
+        }
       }
 
       .value-icon-wrapper {
@@ -563,10 +575,12 @@
         transition: var(--transition);
       }
 
-      .value-card:hover .value-icon-wrapper {
-        background-color: var(--color-copper);
-        color: var(--color-broken-white);
-        transform: scale(1.05);
+      @media (hover: hover) {
+        .value-card:hover .value-icon-wrapper {
+          background-color: var(--color-copper);
+          color: var(--color-broken-white);
+          transform: scale(1.05);
+        }
       }
 
       .value-title {
@@ -607,14 +621,15 @@
         transition: var(--transition);
       }
 
-      .gallery-item:hover {
-        transform: translateY(-5px);
-        box-shadow: var(--shadow-lg);
-        border-color: rgba(185, 120, 59, 0.2);
-      }
-
-      .gallery-item:hover img {
-        transform: scale(1.04);
+      @media (hover: hover) {
+        .gallery-item:hover {
+          transform: translateY(-5px);
+          box-shadow: var(--shadow-lg);
+          border-color: rgba(185, 120, 59, 0.2);
+        }
+        .gallery-item:hover img {
+          transform: scale(1.04);
+        }
       }
 
       /* Testimonials Section */
@@ -637,10 +652,12 @@
         justify-content: space-between;
       }
 
-      .testimonial-card:hover {
-        transform: translateY(-5px);
-        box-shadow: var(--shadow-md);
-        border-color: rgba(185, 120, 59, 0.2);
+      @media (hover: hover) {
+        .testimonial-card:hover {
+          transform: translateY(-5px);
+          box-shadow: var(--shadow-md);
+          border-color: rgba(185, 120, 59, 0.2);
+        }
       }
 
       .testimonial-stars {
@@ -867,11 +884,13 @@
         border: 1px solid rgba(255, 253, 249, 0.1);
       }
 
-      .social-link:hover {
-        background-color: var(--color-copper);
-        color: var(--color-broken-white);
-        transform: translateY(-2px);
-        border-color: var(--color-copper);
+      @media (hover: hover) {
+        .social-link:hover {
+          background-color: var(--color-copper);
+          color: var(--color-broken-white);
+          transform: translateY(-2px);
+          border-color: var(--color-copper);
+        }
       }
 
       /* CSS-Only Lightbox system */
@@ -881,15 +900,14 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(15, 10, 7, 0.96);
+        background-color: rgba(15, 10, 7, 0.98);
         display: flex;
         align-items: center;
         justify-content: center;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.35s ease;
+        transition: opacity 0.3s ease;
         z-index: 9999;
-        backdrop-filter: blur(10px);
       }
 
       .lightbox:target {
@@ -937,9 +955,11 @@
         z-index: 10000;
       }
 
-      .lightbox-close:hover {
-        background-color: var(--color-dark-brown);
-        transform: scale(1.1);
+      @media (hover: hover) {
+        .lightbox-close:hover {
+          background-color: var(--color-dark-brown);
+          transform: scale(1.1);
+        }
       }
 
       /* Animations */
@@ -991,6 +1011,12 @@
           display: flex;
         }
 
+        .navbar {
+          background: #2b1b10 !important;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+        }
+
         .nav-links {
           position: absolute;
           top: 100%;
@@ -1002,15 +1028,15 @@
           gap: 20px;
           border-bottom: 2px solid var(--color-wood);
           opacity: 0;
-          visibility: hidden;
+          pointer-events: none;
           transform: translateY(-10px);
-          transition: var(--transition);
+          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
           box-shadow: 0 12px 24px rgba(0,0,0,0.2);
         }
 
         .nav-toggle:checked ~ .nav-links {
           opacity: 1;
-          visibility: visible;
+          pointer-events: auto;
           transform: translateY(0);
         }
 
@@ -1640,6 +1666,17 @@
     <div id="gal-12" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/7x60HZpc/577044707-1622983742427458-6117295297885420138-n.jpg" alt="Galeria 12" /></div></div>
     <div id="gal-13" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/4RpTXhZv/122972115-730795374451153-7293454481164647721-n.jpg" alt="Galeria 13" /></div></div>
     <div id="gal-14" class="lightbox"><div class="lightbox-content"><a href="#galeria" class="lightbox-close">&times;</a><img src="https://i.ibb.co/VZPJ9Kq/48164571-281249232739105-3251998667862704128-n.jpg" alt="Galeria 14" /></div></div>
+
+    <script>
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+          const navToggle = document.getElementById('nav-toggle');
+          if (navToggle) {
+            navToggle.checked = false;
+          }
+        });
+      });
+    </script>
 
   </body>
 </html>
