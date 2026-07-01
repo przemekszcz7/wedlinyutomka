@@ -51,35 +51,6 @@
         position: relative;
       }
 
-      /* Performance Optimization Rules */
-      .about-image img,
-      .location-img,
-      .mini-gallery-thumb,
-      .value-icon-wrapper,
-      .gallery-item img,
-      .social-link,
-      .btn,
-      .btn-primary,
-      .btn-secondary,
-      .about-badge-card,
-      .location-card,
-      .value-card,
-      .gallery-item,
-      .testimonial-card {
-        will-change: transform;
-        transform: translate3d(0, 0, 0);
-      }
-      
-      .lightbox {
-        will-change: opacity, backdrop-filter;
-      }
-
-      /* Render offscreen sections asynchronously when near the viewport */
-      #punkty, #wartosci, #galeria, #opinie, .footer {
-        content-visibility: auto;
-        contain-intrinsic-size: auto 800px;
-      }
-
       section.light {
         background-color: var(--color-broken-white);
       }
@@ -1106,6 +1077,7 @@
           display: flex;
           overflow-x: auto;
           scroll-snap-type: x mandatory;
+          -webkit-overflow-scrolling: touch;
           gap: 15px;
           padding: 10px 5px 20px 5px;
           scrollbar-width: thin;
@@ -1127,6 +1099,7 @@
           display: flex;
           overflow-x: auto;
           scroll-snap-type: x mandatory;
+          -webkit-overflow-scrolling: touch;
           gap: 15px;
           padding: 10px 5px 20px 5px;
           scrollbar-width: none;
