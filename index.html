@@ -24,7 +24,7 @@
         --shadow-sm: 0 4px 12px rgba(59, 38, 24, 0.04);
         --shadow-md: 0 10px 25px rgba(59, 38, 24, 0.08);
         --shadow-lg: 0 20px 40px rgba(59, 38, 24, 0.12);
-        --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        --transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       * {
@@ -49,6 +49,35 @@
       section {
         padding: 90px 20px;
         position: relative;
+      }
+
+      /* Performance Optimization Rules */
+      .about-image img,
+      .location-img,
+      .mini-gallery-thumb,
+      .value-icon-wrapper,
+      .gallery-item img,
+      .social-link,
+      .btn,
+      .btn-primary,
+      .btn-secondary,
+      .about-badge-card,
+      .location-card,
+      .value-card,
+      .gallery-item,
+      .testimonial-card {
+        will-change: transform;
+        transform: translate3d(0, 0, 0);
+      }
+      
+      .lightbox {
+        will-change: opacity, backdrop-filter;
+      }
+
+      /* Render offscreen sections asynchronously when near the viewport */
+      #punkty, #wartosci, #galeria, #opinie, .footer {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 800px;
       }
 
       section.light {
@@ -1116,7 +1145,7 @@
     <header class="navbar">
       <div class="navbar-container">
         <a href="#" class="nav-logo" id="logo-link">
-          <img src="https://i.ibb.co/yFsPVrhW/47576091-277539839776711-5523552749834207232-n.jpg" alt="Swojskie Wędliny u Tomka Logo" />
+          <img src="https://i.ibb.co/yFsPVrhW/47576091-277539839776711-5523552749834207232-n.jpg" alt="Swojskie Wędliny u Tomka Logo" decoding="async" />
           <span>Swojskie Wędliny</span>
         </a>
 
@@ -1190,7 +1219,7 @@
             </div>
           </div>
           <div class="about-image" id="about-main-img-card">
-            <img src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Rodzinny sklep Swojskie Wędliny u Tomka" />
+            <img src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Rodzinny sklep Swojskie Wędliny u Tomka" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -1208,17 +1237,17 @@
         <!-- ŁOMIANKI -->
         <div class="location-card" id="point-lomianki">
           <div class="location-img-container">
-            <img class="location-img" src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Punkt Łomianki" />
+            <img class="location-img" src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Punkt Łomianki" loading="lazy" decoding="async" />
           </div>
           <div class="location-info">
             <div class="location-header">
               <h3 class="location-title">ŁOMIANKI</h3>
               <div class="mini-gallery">
-                <a href="#lomianki-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Łomianki Mini 1" /></a>
-                <a href="#lomianki-2" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/MDP6cTC0/648351693-1725841228808375-5247347350968822896-n.jpg" alt="Łomianki Mini 2" /></a>
-                <a href="#lomianki-3" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/S7MYs1J9/646995761-1725843108808187-8520202845170304030-n.jpg" alt="Łomianki Mini 3" /></a>
-                <a href="#lomianki-4" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/4RFkGm4j/647112475-1725841192141712-2111868449099021802-n.jpg" alt="Łomianki Mini 4" /></a>
-                <a href="#lomianki-5" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/yFsPVrhW/47576091-277539839776711-5523552749834207232-n.jpg" alt="Łomianki Mini 5" /></a>
+                <a href="#lomianki-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Łomianki Mini 1" loading="lazy" decoding="async" /></a>
+                <a href="#lomianki-2" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/MDP6cTC0/648351693-1725841228808375-5247347350968822896-n.jpg" alt="Łomianki Mini 2" loading="lazy" decoding="async" /></a>
+                <a href="#lomianki-3" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/S7MYs1J9/646995761-1725843108808187-8520202845170304030-n.jpg" alt="Łomianki Mini 3" loading="lazy" decoding="async" /></a>
+                <a href="#lomianki-4" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/4RFkGm4j/647112475-1725841192141712-2111868449099021802-n.jpg" alt="Łomianki Mini 4" loading="lazy" decoding="async" /></a>
+                <a href="#lomianki-5" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/yFsPVrhW/47576091-277539839776711-5523552749834207232-n.jpg" alt="Łomianki Mini 5" loading="lazy" decoding="async" /></a>
               </div>
             </div>
             <div class="location-details-list">
@@ -1243,14 +1272,14 @@
         <!-- SOCHOCIN -->
         <div class="location-card" id="point-sochocin">
           <div class="location-img-container">
-            <img class="location-img" src="https://i.ibb.co/fGQtqFJc/482028969-1407109197348248-6652598120972706158-n.jpg" alt="Punkt Sochocin" />
+            <img class="location-img" src="https://i.ibb.co/fGQtqFJc/482028969-1407109197348248-6652598120972706158-n.jpg" alt="Punkt Sochocin" loading="lazy" decoding="async" />
           </div>
           <div class="location-info">
             <div class="location-header">
               <h3 class="location-title">SOCHOCIN</h3>
               <div class="mini-gallery">
-                <a href="#sochocin-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/fGQtqFJc/482028969-1407109197348248-6652598120972706158-n.jpg" alt="Sochocin Mini 1" /></a>
-                <a href="#sochocin-2" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/fGZHj5jh/481996921-1407109167348251-5538080994536390026-n.jpg" alt="Sochocin Mini 2" /></a>
+                <a href="#sochocin-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/fGQtqFJc/482028969-1407109197348248-6652598120972706158-n.jpg" alt="Sochocin Mini 1" loading="lazy" decoding="async" /></a>
+                <a href="#sochocin-2" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/fGZHj5jh/481996921-1407109167348251-5538080994536390026-n.jpg" alt="Sochocin Mini 2" loading="lazy" decoding="async" /></a>
               </div>
             </div>
             <div class="location-details-list">
@@ -1275,13 +1304,13 @@
         <!-- PŁOŃSK -->
         <div class="location-card" id="point-plonsk">
           <div class="location-img-container">
-            <img class="location-img" src="https://i.ibb.co/yFrJBvdv/489911284-1439585360767298-4219262056467316242-n.jpg" alt="Punkt Płońsk" />
+            <img class="location-img" src="https://i.ibb.co/yFrJBvdv/489911284-1439585360767298-4219262056467316242-n.jpg" alt="Punkt Płońsk" loading="lazy" decoding="async" />
           </div>
           <div class="location-info">
             <div class="location-header">
               <h3 class="location-title">PŁOŃSK</h3>
               <div class="mini-gallery">
-                <a href="#plonsk-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/yFrJBvdv/489911284-1439585360767298-4219262056467316242-n.jpg" alt="Płońsk Mini 1" /></a>
+                <a href="#plonsk-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/yFrJBvdv/489911284-1439585360767298-4219262056467316242-n.jpg" alt="Płońsk Mini 1" loading="lazy" decoding="async" /></a>
               </div>
             </div>
             <div class="location-details-list">
@@ -1306,16 +1335,16 @@
         <!-- NOWY DWÓR MAZOWIECKI -->
         <div class="location-card" id="point-ndm">
           <div class="location-img-container">
-            <img class="location-img" src="https://i.ibb.co/6cXRrJ7z/586408319-1633206684738497-1802228045217957260-n.jpg" alt="Punkt Nowy Dwór Mazowiecki" />
+            <img class="location-img" src="https://i.ibb.co/6cXRrJ7z/586408319-1633206684738497-1802228045217957260-n.jpg" alt="Punkt Nowy Dwór Mazowiecki" loading="lazy" decoding="async" />
           </div>
           <div class="location-info">
             <div class="location-header">
               <h3 class="location-title" style="font-size: clamp(1.4rem, 2.5vw, 1.85rem);">NOWY DWÓR MAZ.</h3>
               <div class="mini-gallery">
-                <a href="#ndm-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/6cXRrJ7z/586408319-1633206684738497-1802228045217957260-n.jpg" alt="NDM Mini 1" /></a>
-                <a href="#ndm-2" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/CpN1fkBr/585493194-1633206538071845-2087154479555772203-n.jpg" alt="NDM Mini 2" /></a>
-                <a href="#ndm-3" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/RGQL2Lcf/583322790-1631636464895519-4440819915997982394-n.jpg" alt="NDM Mini 3" /></a>
-                <a href="#ndm-4" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/7x60HZpc/577044707-1622983742427458-6117295297885420138-n.jpg" alt="NDM Mini 4" /></a>
+                <a href="#ndm-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/6cXRrJ7z/586408319-1633206684738497-1802228045217957260-n.jpg" alt="NDM Mini 1" loading="lazy" decoding="async" /></a>
+                <a href="#ndm-2" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/CpN1fkBr/585493194-1633206538071845-2087154479555772203-n.jpg" alt="NDM Mini 2" loading="lazy" decoding="async" /></a>
+                <a href="#ndm-3" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/RGQL2Lcf/583322790-1631636464895519-4440819915997982394-n.jpg" alt="NDM Mini 3" loading="lazy" decoding="async" /></a>
+                <a href="#ndm-4" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/7x60HZpc/577044707-1622983742427458-6117295297885420138-n.jpg" alt="NDM Mini 4" loading="lazy" decoding="async" /></a>
               </div>
             </div>
             <div class="location-details-list">
@@ -1340,14 +1369,14 @@
         <!-- ZAKROCZYM -->
         <div class="location-card" id="point-zakroczym">
           <div class="location-img-container">
-            <img class="location-img" src="https://i.ibb.co/4RpTXhZv/122972115-730795374451153-7293454481164647721-n.jpg" alt="Punkt Zakroczym" />
+            <img class="location-img" src="https://i.ibb.co/4RpTXhZv/122972115-730795374451153-7293454481164647721-n.jpg" alt="Punkt Zakroczym" loading="lazy" decoding="async" />
           </div>
           <div class="location-info">
             <div class="location-header">
               <h3 class="location-title">ZAKROCZYM</h3>
               <div class="mini-gallery">
-                <a href="#zakroczym-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/4RpTXhZv/122972115-730795374451153-7293454481164647721-n.jpg" alt="Zakroczym Mini 1" /></a>
-                <a href="#zakroczym-2" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/VZPJ9Kq/48164571-281249232739105-3251998667862704128-n.jpg" alt="Zakroczym Mini 2" /></a>
+                <a href="#zakroczym-1" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/4RpTXhZv/122972115-730795374451153-7293454481164647721-n.jpg" alt="Zakroczym Mini 1" loading="lazy" decoding="async" /></a>
+                <a href="#zakroczym-2" class="mini-gallery-link"><img class="mini-gallery-thumb" src="https://i.ibb.co/VZPJ9Kq/48164571-281249232739105-3251998667862704128-n.jpg" alt="Zakroczym Mini 2" loading="lazy" decoding="async" /></a>
               </div>
             </div>
             <div class="location-details-list">
@@ -1424,43 +1453,43 @@
 
         <div class="gallery-masonry">
           <div class="gallery-item">
-            <a href="#gal-1"><img src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Galeria Zdjęcie 1" /></a>
+            <a href="#gal-1"><img src="https://i.ibb.co/DDKQPk3H/648430138-1725841118808386-6964026579389314153-n.jpg" alt="Galeria Zdjęcie 1" loading="lazy" decoding="async" /></a>
           </div>
           <div class="gallery-item">
-            <a href="#gal-2"><img src="https://i.ibb.co/MDP6cTC0/648351693-1725841228808375-5247347350968822896-n.jpg" alt="Galeria Zdjęcie 2" /></a>
+            <a href="#gal-2"><img src="https://i.ibb.co/MDP6cTC0/648351693-1725841228808375-5247347350968822896-n.jpg" alt="Galeria Zdjęcie 2" loading="lazy" decoding="async" /></a>
           </div>
           <div class="gallery-item">
-            <a href="#gal-3"><img src="https://i.ibb.co/S7MYs1J9/646995761-1725843108808187-8520202845170304030-n.jpg" alt="Galeria Zdjęcie 3" /></a>
+            <a href="#gal-3"><img src="https://i.ibb.co/S7MYs1J9/646995761-1725843108808187-8520202845170304030-n.jpg" alt="Galeria Zdjęcie 3" loading="lazy" decoding="async" /></a>
           </div>
           <div class="gallery-item">
-            <a href="#gal-4"><img src="https://i.ibb.co/4RFkGm4j/647112475-1725841192141712-2111868449099021802-n.jpg" alt="Galeria Zdjęcie 4" /></a>
+            <a href="#gal-4"><img src="https://i.ibb.co/4RFkGm4j/647112475-1725841192141712-2111868449099021802-n.jpg" alt="Galeria Zdjęcie 4" loading="lazy" decoding="async" /></a>
           </div>
           <div class="gallery-item">
-            <a href="#gal-6"><img src="https://i.ibb.co/fGQtqFJc/482028969-1407109197348248-6652598120972706158-n.jpg" alt="Galeria Zdjęcie 6" /></a>
+            <a href="#gal-6"><img src="https://i.ibb.co/fGQtqFJc/482028969-1407109197348248-6652598120972706158-n.jpg" alt="Galeria Zdjęcie 6" loading="lazy" decoding="async" /></a>
           </div>
           <div class="gallery-item">
-            <a href="#gal-7"><img src="https://i.ibb.co/fGZHj5jh/481996921-1407109167348251-5538080994536390026-n.jpg" alt="Galeria Zdjęcie 7" /></a>
+            <a href="#gal-7"><img src="https://i.ibb.co/fGZHj5jh/481996921-1407109167348251-5538080994536390026-n.jpg" alt="Galeria Zdjęcie 7" loading="lazy" decoding="async" /></a>
           </div>
           <div class="gallery-item">
-            <a href="#gal-8"><img src="https://i.ibb.co/yFrJBvdv/489911284-1439585360767298-4219262056467316242-n.jpg" alt="Galeria Zdjęcie 8" /></a>
+            <a href="#gal-8"><img src="https://i.ibb.co/yFrJBvdv/489911284-1439585360767298-4219262056467316242-n.jpg" alt="Galeria Zdjęcie 8" loading="lazy" decoding="async" /></a>
           </div>
           <div class="gallery-item">
-            <a href="#gal-9"><img src="https://i.ibb.co/6cXRrJ7z/586408319-1633206684738497-1802228045217957260-n.jpg" alt="Galeria Zdjęcie 9" /></a>
+            <a href="#gal-9"><img src="https://i.ibb.co/6cXRrJ7z/586408319-1633206684738497-1802228045217957260-n.jpg" alt="Galeria Zdjęcie 9" loading="lazy" decoding="async" /></a>
           </div>
           <div class="gallery-item">
-            <a href="#gal-10"><img src="https://i.ibb.co/CpN1fkBr/585493194-1633206538071845-2087154479555772203-n.jpg" alt="Galeria Zdjęcie 10" /></a>
+            <a href="#gal-10"><img src="https://i.ibb.co/CpN1fkBr/585493194-1633206538071845-2087154479555772203-n.jpg" alt="Galeria Zdjęcie 10" loading="lazy" decoding="async" /></a>
           </div>
           <div class="gallery-item">
-            <a href="#gal-11"><img src="https://i.ibb.co/RGQL2Lcf/583322790-1631636464895519-4440819915997982394-n.jpg" alt="Galeria Zdjęcie 11" /></a>
+            <a href="#gal-11"><img src="https://i.ibb.co/RGQL2Lcf/583322790-1631636464895519-4440819915997982394-n.jpg" alt="Galeria Zdjęcie 11" loading="lazy" decoding="async" /></a>
           </div>
           <div class="gallery-item">
-            <a href="#gal-12"><img src="https://i.ibb.co/7x60HZpc/577044707-1622983742427458-6117295297885420138-n.jpg" alt="Galeria Zdjęcie 12" /></a>
+            <a href="#gal-12"><img src="https://i.ibb.co/7x60HZpc/577044707-1622983742427458-6117295297885420138-n.jpg" alt="Galeria Zdjęcie 12" loading="lazy" decoding="async" /></a>
           </div>
           <div class="gallery-item">
-            <a href="#gal-13"><img src="https://i.ibb.co/4RpTXhZv/122972115-730795374451153-7293454481164647721-n.jpg" alt="Galeria Zdjęcie 13" /></a>
+            <a href="#gal-13"><img src="https://i.ibb.co/4RpTXhZv/122972115-730795374451153-7293454481164647721-n.jpg" alt="Galeria Zdjęcie 13" loading="lazy" decoding="async" /></a>
           </div>
           <div class="gallery-item">
-            <a href="#gal-14"><img src="https://i.ibb.co/VZPJ9Kq/48164571-281249232739105-3251998667862704128-n.jpg" alt="Galeria Zdjęcie 14" /></a>
+            <a href="#gal-14"><img src="https://i.ibb.co/VZPJ9Kq/48164571-281249232739105-3251998667862704128-n.jpg" alt="Galeria Zdjęcie 14" loading="lazy" decoding="async" /></a>
           </div>
         </div>
       </div>
